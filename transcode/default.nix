@@ -31,11 +31,7 @@ in
       actual-server
       jellyfin
       jellyfin-web
-      yggdrasil
       inputs.nix-transcode.packages.${pkgs.system}.default
-      inputs.nix-torrent.packages.${pkgs.system}.default
-      #immich
-      #uv
       #iperf
     ];
   };
@@ -52,12 +48,6 @@ in
       user="jellyfin";
       openFirewall = true;
     };
-    #immich = {
-    #  enable = true;
-    #  host = "0.0.0.0";
-    #  openFirewall = true;
-    #  mediaLocation = "/mnt/nas/immich_migrated";
-    #};
     caddy = {
       enable = true;
       package = pkgs.caddy.withPlugins {
@@ -107,15 +97,5 @@ in
       #enable = true;
       #extraFlags = [ "-D" ];
     #}; 
-    yggdrasil = {
-      enable = true; 
-      openMulticastPort = true;
-      settings =  { 
-         Listen = [
-           "tls://[::]:0"
-         ];
-      };
-    };
-  };
-  system.stateVersion = "25.11"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 }
