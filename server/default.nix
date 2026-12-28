@@ -20,7 +20,6 @@ in
     networkmanager.enable = true;
   };
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  time.timeZone = "America/Chicago";
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
