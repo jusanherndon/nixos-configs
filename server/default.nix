@@ -1,4 +1,4 @@
-{ inputs, config, pkgs, specialArgs, ... }:
+{ inputs, config, pkgs, lib, specialArgs, ... }:
 let
   inherit (specialArgs) CLOUDFLARE_API_TOKEN;
 in
@@ -33,6 +33,14 @@ in
     deluge = {
       extraGroups = [ "deluge" ];
     };
+    tiger = {
+      isNormalUser = true;
+      description = "Justin";
+      extraGroups = [ "networkmanager" "wheel" ];
+      packages = with pkgs; [ ];
+    };
+    # configuration.nix also adds justin to jellyfin, which this host does not define.
+    justin.extraGroups = lib.mkForce [ "networkmanager" "wheel" "deluge" ];
   };
   services = {
     deluge = {
