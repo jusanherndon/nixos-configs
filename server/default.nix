@@ -3,38 +3,36 @@ let
   inherit (specialArgs) CLOUDFLARE_API_TOKEN;
 in
 {
-  imports =
-    [ 
-      ./../configuration.nix
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    ./../configuration.nix
+    ./hardware-configuration.nix
+  ];
 
   # Bootloader.
-  boot = { 
-    loader = { 
+  boot = {
+    loader = {
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
     };
   };
-  networking = { 
+  networking = {
     hostName = "server";
     networkmanager.enable = true;
-  }; 
-  nix.settings.experimental-features = ["nix-command" "flakes"];
+  };
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
   time.timeZone = "America/Chicago";
   nixpkgs.config.allowUnfree = true;
 
-
   environment.systemPackages = with pkgs; [
-  curl
-  sudo
-  immich
-  deluged
+    curl
+    sudo
+    immich
+    deluged
   ];
-   users.users = {
-      deluge = {
-        extraGroups = [ "deluge" ];
-      };
+  users.users = {
+    deluge = {
+      extraGroups = [ "deluge" ];
+    };
   };
   services = {
     deluge = {
@@ -50,6 +48,7 @@ in
       dataDir = "/media/deluge";
       openFirewall = true;
     };
+    /*
     caddy = {
       enable = true;
       package = pkgs.caddy.withPlugins {
@@ -83,14 +82,13 @@ in
       openFirewall = true;
       mediaLocation = "/mnt/nas/immich_migrated";
     };
+    */
   };
- 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
 
   # Open ports in the firewall.
-  #networking.firewall.allowedTCPPorts = [ ... ];
-  #networking.firewall.allowedUDPPorts = [ ... ];
+  # networking.firewall.allowedTCPPorts = [ ... ];
+  # networking.firewall.allowedUDPPorts = [ ... ];
   system.stateVersion = "25.11";
-
 }
