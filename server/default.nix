@@ -26,7 +26,7 @@ in
     curl
     sudo
     immich
-    deluged
+    deluge
   ];
   users.users = {
     deluge = {
