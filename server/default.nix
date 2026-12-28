@@ -33,6 +33,7 @@ in
     deluge = {
       extraGroups = [ "deluge" ];
     };
+  };
   services = {
     deluge = {
       enable = true;
