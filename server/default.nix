@@ -1,4 +1,4 @@
-{ inputs, config, pkgs, lib, specialArgs, ... }:
+{ inputs, config, pkgs, specialArgs, ... }:
 let
   inherit (specialArgs) CLOUDFLARE_API_TOKEN;
 in
@@ -33,15 +33,6 @@ in
     deluge = {
       extraGroups = [ "deluge" ];
     };
-    tiger = {
-      isNormalUser = true;
-      description = "Justin";
-      extraGroups = [ "networkmanager" "wheel" ];
-      packages = with pkgs; [ ];
-    };
-    # configuration.nix also adds justin to jellyfin, which this host does not define.
-    justin.extraGroups = lib.mkForce [ "networkmanager" "wheel" "deluge" ];
-  };
   services = {
     deluge = {
       enable = true;
@@ -98,5 +89,5 @@ in
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
   # networking.firewall.allowedUDPPorts = [ ... ];
-  system.stateVersion = "25.11";
+  system.stateVersion = "26.11";
 }
