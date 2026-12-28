@@ -93,9 +93,10 @@ in
         };
       };
     };
-    #iperf3 = { 
+    #iperf3 = {
       #enable = true;
       #extraFlags = [ "-D" ];
-    #}; 
+    #};
+  };
   system.stateVersion = "26.11"; # Did you read the comment?
 }
