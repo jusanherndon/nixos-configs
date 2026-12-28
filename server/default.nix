@@ -17,7 +17,7 @@ in
     };
   };
   networking = { 
-    networking.hostName = "server";
+    hostName = "server";
     networkmanager.enable = true;
   }; 
   nix.settings.experimental-features = ["nix-command" "flakes"];
