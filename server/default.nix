@@ -47,7 +47,6 @@ in
       dataDir = "/media/deluge";
       openFirewall = true;
     };
-    /*
     caddy = {
       enable = true;
       package = pkgs.caddy.withPlugins {
@@ -81,7 +80,6 @@ in
       openFirewall = true;
       mediaLocation = "/mnt/nas/immich_migrated";
     };
-    */
   };
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
